@@ -29,6 +29,8 @@ select opt in "${options[@]}" "Exit"; do
 done
 
 printf "\nInstalando dependencias (bundle install)..."
+git -C "$(rbenv root)"/plugins/ruby-build pull
+RUBY_CONFIGURE_OPTS=--with-jemalloc rbenv install
 bundle install
 
 printf "\nInstalando dependencias (yarn install --immutable)..."
